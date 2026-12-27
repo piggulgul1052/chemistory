@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Chemistory: 탄소의 숲</title>
+<meta name="claude:search" content="Chemistory는 원자를 조립해 분자를 만들어 싸우는 도트 턴제 RPG다. 견습 화학자가 탄소 정령 카보와 숲을 걸으며 원소 결정을 모으고, 메테인·에탄올 같은 화합물 몬스터의 약점을 실제 화학 반응으로 찾아낸다. 한국어 화학 게임, 픽셀 RPG.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game">
+  <canvas id="view" role="img" aria-label="게임 화면"></canvas>
+
+  <section id="title" class="screen">
+    <h1>Chemistory</h1>
+    <p class="tagline">원자를 맞잡아 분자를 만들고, 사라진 주기율표를 되찾아요.</p>
+    <form id="nameForm" class="tile">
+      <span class="no">119</span>
+      <label for="nameInput">이름</label>
+      <input id="nameInput" maxlength="8" autocomplete="off" placeholder="이름을 적어요">
+      <span class="job">견습 화학자</span>
+    </form>
+    <div class="row">
+      <button id="btnNew" class="primary" type="submit" form="nameForm">모험 시작</button>
+      <button id="btnContinue" type="button" hidden>이어하기</button>
+    </div>
+  </section>
+
+  <div id="hud" hidden>
+    <div class="panel status">
+      <div class="line"><b id="hudName"></b><span id="hudLv" class="px"></span></div>
+      <div class="bar"><i id="hudHp"></i></div>
+      <span id="hudHpText" class="px"></span>
+    </div>
+    <div class="hudBtns">
+      <button id="btnBook" type="button">수첩</button>
+      <button id="btnSound" type="button" aria-pressed="true">소리 켬</button>
+    </div>
+    <p id="goal" class="panel"></p>
+  </div>
+
+  <div id="pad" hidden aria-hidden="true">
+    <button type="button" tabindex="-1" data-dir="up"></button>
+    <button type="button" tabindex="-1" data-dir="left"></button>
+    <button type="button" tabindex="-1" data-dir="right"></button>
+    <button type="button" tabindex="-1" data-dir="down"></button>
+  </div>
+
+  <div id="battle" hidden>
+    <div class="top">
+      <div class="panel status" id="meBox">
+        <div class="line"><b id="meName"></b><span id="meLv" class="px"></span></div>
+        <div class="bar"><i id="meHp"></i></div>
+        <span id="meHpText" class="px"></span>
+      </div>
+      <div class="panel status" id="foeBox">
+        <div class="line"><b id="foeName"></b><span id="foeFormula"></span></div>
+        <div class="bar"><i id="foeHp"></i></div>
+        <span id="foeHpText" class="px"></span>
+      </div>
+    </div>
+    <div class="bottom">
+      <div id="commands" class="panel"></div>
+    </div>
+  </div>
+
+  <button id="message" type="button" hidden><span id="messageText" aria-live="polite"></span><span id="messageEq"></span></button>
+
+  <div id="book" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+    <div class="sheet">
+      <div class="sheetHead">
+        <h2 id="bookTitle">연구 수첩</h2>
+        <button id="bookClose" type="button">닫기</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="codex">도감</button>
+        <button type="button" role="tab" data-tab="recipes">레시피</button>
+        <button type="button" role="tab" data-tab="table">주기율표</button>
+      </div>
+      <div id="bookBody"></div>
+    </div>
+  </div>
+</div>
+<script src="js/sprites.js"></script>
+<script src="js/data.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
